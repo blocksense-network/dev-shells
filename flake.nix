@@ -59,17 +59,13 @@
 
           nodejsPkgs =
             let
-              nodejs = pkgs.nodejs_22;
-              oldYarn = pkgs.yarn.override { inherit nodejs; };
-              yarn = pkgs.yarn-berry.override {
-                inherit nodejs;
-                yarn = oldYarn;
-              };
+              nodejs = pkgs.nodejs_24;
+              corepack = pkgs.corepack.override { inherit nodejs; };
             in
             commonPkgs
             ++ [
               nodejs
-              yarn
+              corepack
               pkgs.python3
             ];
 
