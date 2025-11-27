@@ -15,10 +15,9 @@
   };
 
   inputs = {
-    mcl-blockchain.url = "github:metacraft-labs/nix-blockchain-development";
-    nixpkgs.follows = "mcl-blockchain/nixpkgs";
-    mcl-nixos-modules.follows = "mcl-blockchain/nixos-modules";
-    flake-parts.follows = "mcl-blockchain/flake-parts";
+    nixos-modules.url = "github:metacraft-labs/nixos-modules";
+    nixpkgs.follows = "nixos-modules/nixpkgs";
+    flake-parts.follows = "nixos-modules/flake-parts";
   };
 
   outputs =
